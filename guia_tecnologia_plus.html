@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Tecnología Pro</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --text:#111;
+  --primary:#0077cc;
+  --accent:#00c3ff;
+}
+
+body.dark{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#f4f4f4;
+  --primary:#00c3ff;
+  --accent:#0077cc;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+header{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:white;
+  text-align:center;
+  padding:30px 20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo{
+  width:80px;
+  margin-bottom:10px;
+}
+
+nav{
+  background:#222;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+nav button{
+  background:transparent;
+  color:#ccc;
+  border:none;
+  padding:15px 20px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:bold;
+  transition:0.3s;
+  border-bottom:3px solid transparent;
+  text-transform:uppercase;
+}
+
+nav button:hover{
+  color:white;
+  background:rgba(255,255,255,0.1);
+}
+
+nav button.active-link{
+  color:var(--accent);
+  border-bottom:3px solid var(--accent);
+}
+
+main{
+  flex:1;
+  padding:20px;
+  max-width:900px;
+  margin:auto;
+  width:100%;
+}
+
+.tab-content{
+  display:none;
+}
+
+.tab-content.active-tab{
+  display:block;
+  animation:slideIn 0.5s ease forwards;
+}
+
+@keyframes slideIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.card{
+  background:var(--card);
+  padding:25px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2{
+  color:var(--primary);
+  margin-top:0;
+}
+
+body.dark h2{
+  color:var(--accent);
+}
+
+.action-btn{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+  width:100%;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+}
+
+.hidden{
+  display:none;
+  padding:15px;
+  background:rgba(0,0,0,0.03);
+  border-radius:0 0 8px 8px;
+  margin-bottom:10px;
+  border-left:4px solid var(--accent);
+}
+
+.toggle{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  font-size:24px;
+  cursor:pointer;
+}
+
+footer{
+  background:#1a1a1a;
+  color:gray;
+  text-align:center;
+  padding:20px;
+  margin-top:auto;
+}
+</style>
+
+<script>
+function openTab(evt, tabId){
+  var tabcontent = document.getElementsByClassName("tab-content");
+  for(var i=0;i<tabcontent.length;i++){
+    tabcontent[i].classList.remove("active-tab");
+  }
+
+  var tablinks = document.getElementsByClassName("nav-btn");
+  for(var i=0;i<tablinks.length;i++){
+    tablinks[i].classList.remove("active-link");
+  }
+
+  document.getElementById(tabId).classList.add("active-tab");
+  evt.currentTarget.classList.add("active-link");
+}
+
+function toggleInfo(id){
+  const el = document.getElementById(id);
+  if(el.style.display === "block"){
+    el.style.display = "none";
+  }else{
+    el.style.display = "block";
+  }
+}
+
+function darkMode(){
+  document.body.classList.toggle("dark");
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <img class="logo" src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+  <h1>Guía de Tecnología</h1>
+  <p>Centro de ayuda digital</p>
+</header>
+
+<nav>
+  <button class="nav-btn active-link" onclick="openTab(event, 'inicio')">Inicio</button>
+  <button class="nav-btn" onclick="openTab(event, 'optimizar')">Optimizar</button>
+  <button class="nav-btn" onclick="openTab(event, 'wifi')">WiFi</button>
+  <button class="nav-btn" onclick="openTab(event, 'seguridad')">Seguridad</button>
+  <button class="nav-btn" onclick="openTab(event, 'descargas')">Descargas</button>
+  <button class="nav-btn" onclick="openTab(event, 'tips')">Tips</button>
+</nav>
+
+<main>
+
+<section id="inicio" class="tab-content active-tab">
+  <div class="card" style="text-align:center;">
+    <h2>Bienvenido, Usuario</h2>
+    <p>Tu plataforma personal de soporte técnico.</p>
+    <p>Aquí encontrarás guías, consejos y recursos para tu computadora.</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/2002/2002511.png" style="width:120px;">
+  </div>
+</section>
+
+<section id="optimizar" class="tab-content">
+  <div class="card">
+    <h2>🚀 Optimización</h2>
+
+    <button class="action-btn" onclick="toggleInfo('o1')">
+      Limpiar Temporales <span>+</span>
+    </button>
+    <div id="o1" class="hidden">
+      Presiona Win+R, escribe "temp" y borra todo.
+    </div>
+
+    <button class="action-btn" onclick="toggleInfo('o2')">
+      Programas al Inicio <span>+</span>
+    </button>
+    <div id="o2" class="hidden">
+      Desactiva programas innecesarios en el Administrador de Tareas.
+    </div>
+
+    <button class="action-btn" onclick="toggleInfo('o3')">
+      Liberar Espacio <span>+</span>
+    </button>
+    <div id="o3" class="hidden">
+      Usa el Liberador de Espacio en Disco de Windows.
+    </div>
+  </div>
+</section>
+
+<section id="wifi" class="tab-content">
+  <div class="card">
+    <h2>📶 Redes WiFi</h2>
+    <ul>
+      <li>Usa cifrado WPA3.</li>
+      <li>Cambia tu contraseña cada 6 meses.</li>
+      <li>Coloca el router en un lugar central.</li>
+      <li>Evita redes públicas sin VPN.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="seguridad" class="tab-content">
+  <div class="card">
+    <h2>🛡️ Seguridad</h2>
+
+    <button class="action-btn" onclick="toggleInfo('s1')">
+      Evitar Virus <span>+</span>
+    </button>
+    <div id="s1" class="hidden">
+      No descargues archivos desconocidos y mantén el antivirus activo.
+    </div>
+
+    <button class="action-btn" onclick="toggleInfo('s2')">
+      Contraseñas Seguras <span>+</span>
+    </button>
+    <div id="s2" class="hidden">
+      Usa contraseñas largas y diferentes en cada servicio.
+    </div>
+  </div>
+</section>
+
+<section id="descargas" class="tab-content">
+  <div class="card">
+    <h2>⬇️ Recursos</h2>
+    <p><a href="https://ninite.com" target="_blank">Ninite</a> - Instalador automático.</p>
+    <p><a href="https://www.virustotal.com" target="_blank">VirusTotal</a> - Analizador online.</p>
+    <p><a href="https://www.ccleaner.com" target="_blank">CCleaner</a> - Limpieza del sistema.</p>
+  </div>
+</section>
+
+<section id="tips" class="tab-content">
+  <div class="card">
+    <h2>💡 Tips Rápidos</h2>
+    <ul>
+      <li>Reinicia tu PC al menos una vez por semana.</li>
+      <li>Actualiza Windows con frecuencia.</li>
+      <li>Haz copias de seguridad.</li>
+      <li>No instales programas pirata.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<button class="toggle" onclick="darkMode()">🌓</button>
+
+<footer>
+  <p>Guía de Tecnología © 2026 — Hecho con ❤️</p>
+</footer>
+
+</body>
+</html>
